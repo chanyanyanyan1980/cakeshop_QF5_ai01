@@ -1,128 +1,155 @@
 /**
- * 微暖手作蛋糕屋 Warm Crumb Studio - 主互動腳本
- * 包含：手機版選單、產品分類篩選、尺寸價格切換、FAQ 手風琴、GTM dataLayer (whatsapp_click)
+ * 暖焙小館 WarmCrumb Bakery — 主互動腳本
+ * 包含：WhatsApp 落單連結動態生成、GTM dataLayer (whatsapp_click)、
+ *       產品分類篩選、尺寸價格切換、FAQ 摺疊及日夜間模式切換
  */
 
 (function () {
-  "use strict";
+  'use strict';
 
-  // 請在此統一設定你的 WhatsApp 號碼（不含 + 號或橫線，例如 85265421234）
-  var WHATSAPP_NUMBER = "8526542xxxx";
+  var WHATSAPP_NUMBER = '8526542xxxx';
 
-  // 1. 手機版導覽列切換
-  var navToggle = document.querySelector(".nav-toggle");
-  var mainNav = document.querySelector(".main-nav");
+  // 確保 dataLayer 已初始化
+  window.dataLayer = window.dataLayer || [];
 
-  if (navToggle && mainNav) {
-    navToggle.addEventListener("click", function () {
-      var isOpen = mainNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+  /**
+   * 推送 whatsapp_click 事件到 GTM dataLayer（供 GA4 觸發器使用）
+   */
+  function trackWhatsAppClick(el) {
+    var payload = {
+      event: 'whatsapp_click',
+      button_location: el.getAttribute('data-location') || 'unknown',
+      product_name: el.getAttribute('data-product') || '一般查詢',
+      product_size: el.getAttribute('data-size') || '',
+      product_price: el.getAttribute('data-price') || '',
+      page_path: window.location.pathname
+    };
+    window.dataLayer.push(payload);
+  }
+
+  // 全域監聽所有 WhatsApp 落單及查詢連結
+  document.addEventListener('click', function (e) {
+    var waLink = e.target.closest('a[href*="wa.me"], [data-wa-order]');
+    if (waLink) {
+      trackWhatsAppClick(waLink);
+    }
+  });
+
+  // 手機版導覽列開關
+  var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  var navLinks = document.getElementById('navLinks');
+  if (mobileMenuBtn && navLinks) {
+    mobileMenuBtn.addEventListener('click', function () {
+      var isOpen = navLinks.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     });
   }
 
-  // 2. 產品分類篩選（products.html）
-  var filterButtons = document.querySelectorAll(".filter-btn");
-  var productCards = document.querySelectorAll(".product-card");
+  // 日夜間模式切換（預設淺色模式）
+  var themeToggle = document.getElementById('themeToggle');
+  var savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('warmcrumb_theme');
+  } catch (err) {
+    savedTheme = null;
+  }
 
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    if (themeToggle) themeToggle.textContent = '☀️';
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var nextTheme = isDark ? 'light' : 'dark';
+      if (nextTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.textContent = '🌙';
+      }
+      try {
+        localStorage.setItem('warmcrumb_theme', nextTheme);
+      } catch (err) {
+        // 忽略無痕模式儲存限制
+      }
+    });
+  }
+
+  // 產品頁：分類篩選
+  var filterButtons = document.querySelectorAll('.filter-btn');
+  var productCards = document.querySelectorAll('.product-card[data-category]');
   if (filterButtons.length > 0 && productCards.length > 0) {
     filterButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var filterValue = btn.getAttribute("data-filter");
-
+      btn.addEventListener('click', function () {
         filterButtons.forEach(function (b) {
-          b.classList.remove("active");
+          b.classList.remove('active');
         });
-        btn.classList.add("active");
+        btn.classList.add('active');
 
+        var target = btn.getAttribute('data-filter');
         productCards.forEach(function (card) {
-          var category = card.getAttribute("data-category");
-          if (filterValue === "all" || category === filterValue) {
-            card.classList.remove("is-hidden");
+          var category = card.getAttribute('data-category');
+          if (target === 'all' || category === target) {
+            card.classList.remove('hidden');
           } else {
-            card.classList.add("is-hidden");
+            card.classList.add('hidden');
           }
         });
       });
     });
   }
 
-  // 3. 蛋糕尺寸與價錢切換，並同步更新 WhatsApp 落單連結
-  var sizeSelectors = document.querySelectorAll(".size-selector");
-
+  // 產品頁 & 首頁：尺寸切換及更新 WhatsApp 落單連結
+  var sizeSelectors = document.querySelectorAll('.size-selector');
   sizeSelectors.forEach(function (selector) {
-    var sizeBtns = selector.querySelectorAll(".size-btn");
-    var card = selector.closest(".product-card");
+    var card = selector.closest('.product-card');
     if (!card) return;
 
-    var priceEl = card.querySelector(".product-price");
-    var waBtn = card.querySelector("[data-whatsapp-btn]");
-    var productName = card.getAttribute("data-product-name") || "手工蛋糕";
+    var pills = selector.querySelectorAll('.size-pill');
+    var priceEl = card.querySelector('.product-price');
+    var waBtn = card.querySelector('[data-wa-order]');
+    var productTitle = card.getAttribute('data-product-name') || '';
 
-    sizeBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        sizeBtns.forEach(function (b) {
-          b.classList.remove("active");
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        pills.forEach(function (p) {
+          p.classList.remove('active');
         });
-        btn.classList.add("active");
+        pill.classList.add('active');
 
-        var sizeLabel = btn.getAttribute("data-size");
-        var priceValue = btn.getAttribute("data-price");
+        var size = pill.getAttribute('data-size');
+        var price = pill.getAttribute('data-price');
 
-        if (priceEl && priceValue) {
-          priceEl.textContent = "HK$" + priceValue;
+        if (priceEl) {
+          priceEl.textContent = 'HK$' + price;
         }
 
         if (waBtn) {
-          var message =
-            "你好！我想訂購【" +
-            productName +
-            "】（" +
-            sizeLabel +
-            "｜HK$" +
-            priceValue +
-            "），請問邊日可以取貨或送貨？";
-          waBtn.setAttribute(
-            "href",
-            "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)
-          );
-          waBtn.setAttribute("data-size", sizeLabel);
-          waBtn.setAttribute("data-price", priceValue);
+          waBtn.setAttribute('data-size', size);
+          waBtn.setAttribute('data-price', 'HK$' + price);
+          var msg = '你好！我想訂購「' + productTitle + '」（' + size + ' HK$' + price + '），請問最快幾時可以取餅？';
+          waBtn.setAttribute('href', 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg));
         }
       });
     });
   });
 
-  // 4. 常見問題手風琴（products.html / about.html）
-  var faqQuestions = document.querySelectorAll(".faq-question");
-
-  faqQuestions.forEach(function (questionBtn) {
-    questionBtn.addEventListener("click", function () {
-      var item = questionBtn.closest(".faq-item");
-      var answer = item ? item.querySelector(".faq-answer") : null;
-      if (!item || !answer) return;
-
-      var isOpen = item.classList.toggle("open");
-      questionBtn.setAttribute("aria-expanded", String(isOpen));
-      answer.style.maxHeight = isOpen ? answer.scrollHeight + "px" : "0px";
-    });
-  });
-
-  // 5. GTM dataLayer 事件追蹤：whatsapp_click（用於傳送至 GA4）
-  var whatsappLinks = document.querySelectorAll('a[href*="wa.me"], [data-whatsapp-btn]');
-
-  whatsappLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "whatsapp_click",
-        page_title: document.title,
-        page_path: window.location.pathname,
-        button_location: link.getAttribute("data-location") || "general",
-        product_name: link.getAttribute("data-product") || "",
-        product_size: link.getAttribute("data-size") || "",
-        product_price: link.getAttribute("data-price") || "",
-        link_url: link.getAttribute("href") || ""
+  // 自我介紹頁：FAQ 手風琴展開 / 收合
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector('.faq-question');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function (other) {
+        other.classList.remove('open');
       });
+      if (!isOpen) {
+        item.classList.add('open');
+      }
     });
   });
 })();
