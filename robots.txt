@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# 請將以下網址替換為你的實際自訂網域
-Sitemap: https://www.warmcrumb.hk/sitemap.xml
+Sitemap: https://www.warmcrumb-hk.com/sitemap.xml
