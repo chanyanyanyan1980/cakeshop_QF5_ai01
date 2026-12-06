@@ -14,7 +14,7 @@
   <title>暖焙小館 WarmCrumb Bakery｜香港大坑手作減糖蛋糕・巴斯克芝士・戚風蛋糕</title>
   <meta name="description" content="位於香港大坑的手作減糖蛋糕小店「暖焙小館」，每日新鮮烘焙京都焙茶巴斯克芝士蛋糕、宇治抹茶柚子戚風及伯爵茶無花果鮮忌廉蛋糕，支援 WhatsApp 落單及港鐵沿線交收。">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.warmcrumb-hk.com/">
+  <link rel="canonical" href="https://cakeshopqf5ai01.vercel.app/">
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
@@ -22,8 +22,8 @@
   <meta property="og:locale" content="zh_HK">
   <meta property="og:title" content="暖焙小館 WarmCrumb Bakery｜香港大坑手作減糖蛋糕小店">
   <meta property="og:description" content="每日新鮮手造減糖配方蛋糕，日本京都茶粉配法國鐵塔牌忌廉，WhatsApp 一鍵預訂自取或送貨。">
-  <meta property="og:url" content="https://www.warmcrumb-hk.com/">
-  <meta property="og:image" content="https://www.warmcrumb-hk.com/images/hero-cake.jpg">
+  <meta property="og:url" content="https://cakeshopqf5ai01.vercel.app/">
+  <meta property="og:image" content="https://cakeshopqf5ai01.vercel.app/images/hero-cake.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google Fonts -->
@@ -37,27 +37,247 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Bakery",
-    "name": "暖焙小館 WarmCrumb Bakery",
-    "description": "香港大坑手作減糖蛋糕小店，主打日本茶味巴斯克芝士蛋糕及輕盈鮮忌廉戚風蛋糕。",
-    "url": "https://www.warmcrumb-hk.com/",
-    "image": "https://www.warmcrumb-hk.com/images/hero-cake.jpg",
-    "telephone": "+852-6542xxxx",
-    "priceRange": "HK$248 - HK$588",
-    "servesCuisine": "Artisanal Bakery, Japanese-Hong Kong Patisserie",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "大坑浣紗街 18 號地下 B 室",
-      "addressLocality": "銅鑼灣",
-      "addressRegion": "香港島",
-      "addressCountry": "HK"
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "11:30",
-        "closes": "19:30"
+        "@type": [
+          "Bakery",
+          "LocalBusiness"
+        ],
+        "@id": "https://cakeshopqf5ai01.vercel.app/#bakery",
+        "name": "暖焙小館 WarmCrumb Bakery",
+        "legalName": "暖焙小館 WarmCrumb Bakery",
+        "description": "香港大坑手作減糖蛋糕小店，每日新鮮烘焙日本茶味巴斯克芝士蛋糕及輕盈鮮忌廉戚風蛋糕。",
+        "url": "https://cakeshopqf5ai01.vercel.app/",
+        "logo": "https://cakeshopqf5ai01.vercel.app/images/hero-cake.jpg",
+        "image": "https://cakeshopqf5ai01.vercel.app/images/hero-cake.jpg",
+        "telephone": "+852-6542xxxx",
+        "priceRange": "HK$258 - HK$588",
+        "servesCuisine": "Artisanal Bakery, Japanese-Hong Kong Patisserie",
+        "inLanguage": [
+          "zh-HK",
+          "en"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "大坑浣紗街 18 號地下 B 室",
+          "addressLocality": "銅鑼灣",
+          "addressRegion": "香港島",
+          "addressCountry": "HK"
+        },
+        "openingHours": "Mo-Su 11:30-19:30",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "11:30",
+            "closes": "19:30"
+          }
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+852-6542xxxx",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "zh-HK",
+            "en"
+          ],
+          "url": "https://wa.me/8526542xxxx"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://cakeshopqf5ai01.vercel.app/products.html#hojicha-basque",
+        "name": "京都焙茶流心巴斯克",
+        "description": "採用日本京都深焙茶粉與北海道忌廉芝士，高溫快烤鎖住半熟流心口感。冷凍食似雪糕，室溫放 15 分鐘即變濃郁流心。",
+        "image": "https://cakeshopqf5ai01.vercel.app/images/cake-hojicha-basque.jpg",
+        "url": "https://cakeshopqf5ai01.vercel.app/products.html",
+        "brand": {
+          "@id": "https://cakeshopqf5ai01.vercel.app/#bakery"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "4吋 (2-3人)",
+            "price": "258",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "6吋 (5-7人)",
+            "price": "388",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "8吋 (8-12人)",
+            "price": "528",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://cakeshopqf5ai01.vercel.app/products.html#matcha-yuzu",
+        "name": "宇治抹茶柚子戚風",
+        "description": "丸久小山園抹茶海綿蛋糕配搭手打日本海藻糖忌廉，中間夾入酸香清新的高知縣柚子凍，甜而不膩，茶迷必試。",
+        "image": "https://cakeshopqf5ai01.vercel.app/images/cake-matcha-yuzu.jpg",
+        "url": "https://cakeshopqf5ai01.vercel.app/products.html",
+        "brand": {
+          "@id": "https://cakeshopqf5ai01.vercel.app/#bakery"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "4吋 (2-3人)",
+            "price": "268",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "6吋 (5-7人)",
+            "price": "408",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "8吋 (8-12人)",
+            "price": "558",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://cakeshopqf5ai01.vercel.app/products.html#earlgrey-fig",
+        "name": "伯爵茶無花果鮮忌廉",
+        "description": "以佛手柑香氣濃郁的斯里蘭卡伯爵茶葉煮成忌廉，內層夾入蜜漬無花果粒，面層綴以新鮮紫無花果，造型高雅大方。",
+        "image": "https://cakeshopqf5ai01.vercel.app/images/cake-earlgrey-fig.jpg",
+        "url": "https://cakeshopqf5ai01.vercel.app/products.html",
+        "brand": {
+          "@id": "https://cakeshopqf5ai01.vercel.app/#bakery"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "4吋 (2-3人)",
+            "price": "288",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "6吋 (5-7人)",
+            "price": "428",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "8吋 (8-12人)",
+            "price": "588",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://cakeshopqf5ai01.vercel.app/products.html#mango-coconut",
+        "name": "鮮芒果椰子慕絲戚風",
+        "description": "致敬經典港式楊枝甘露風味！原味雲呢拿戚風夾入香濃泰國椰漿慕絲及多汁呂宋芒粒，面層灑上微烤椰子脆片。",
+        "image": "https://cakeshopqf5ai01.vercel.app/images/cake-mango-coconut.jpg",
+        "url": "https://cakeshopqf5ai01.vercel.app/products.html",
+        "brand": {
+          "@id": "https://cakeshopqf5ai01.vercel.app/#bakery"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "4吋 (2-3人)",
+            "price": "268",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "6吋 (5-7人)",
+            "price": "398",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "8吋 (8-12人)",
+            "price": "548",
+            "priceCurrency": "HKD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://cakeshopqf5ai01.vercel.app/products.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cakeshopqf5ai01.vercel.app/about.html#faq",
+        "inLanguage": "zh-HK",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "請問需要提前幾多日預訂蛋糕？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "為確保每一個蛋糕都在最新鮮嘅狀態下製作，建議最少提前 2 個工作天透過 WhatsApp 預訂。如果你臨時需要慶祝蛋糕，亦歡迎 WhatsApp 我哋查詢當日有無現貨或加急名額。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "蛋糕可以保存幾多日？點樣食最好味？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "所有蛋糕均無添加防腐劑。取餅後請存放於 0–4°C 雪櫃，並於 2 至 3 日內享用。巴斯克芝士蛋糕建議從雪櫃取出後回溫 15 分鐘，流心口感最正！"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以提供免費寫牌或減糖／無麩質調整嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "每個原個蛋糕均免費附送手寫朱古力牌（10 字內）及金箔蠟燭一支。所有巴斯克芝士蛋糕本身只用極少量玉米澱粉，接近無麩質配方，如有嚴重食物過敏請落單時先告知我們。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "工作室位置喺邊？有冇堂食？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "工作室位於大坑浣紗街 18 號地下 B 室，暫時只設外賣自取及預約交收，不設堂食座位。自取時間為每日 11:30 – 19:30。"
+            }
+          }
+        ]
       }
     ]
   }
